@@ -23,10 +23,14 @@ dotenvConfig();
 
 // Define tool and security scheme types
 interface OpenApiTool extends Tool {
+  topic?: string;
   method: string;
   path: string;
   security: any[];
   custom?: boolean;
+  templateFile?: string;
+  templateFileTS?: string;
+  handlerMethod?: string;
 }
 
 interface SecurityScheme {
@@ -3669,8 +3673,8 @@ class MCPServer {
 
     // Handle tool execution requests
     this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
-      const { id, name, arguments: params } = request.params;
-      this.log('debug', "Handling CallTool request", { id, name, params });
+      const { name, arguments: params } = request.params;
+      this.log('debug', "Handling CallTool request", { name, params });
 
       let toolName: string | undefined;
       let toolDetails: OpenApiTool | undefined;
